@@ -17,3 +17,6 @@
 * [[Create task model form]]
 * [[Apply permissions to views]]
 * [[Refactoring project views to CBVs]]
+* [[Create serializers]]
+* [[Implement API views]]
+* [[Apply API views permissions]]
