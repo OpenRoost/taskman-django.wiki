@@ -1,0 +1,16 @@
+At the end of this guide you will:
+
+* create a Django model to represent tasks
+* create and apply migrations to the project database
+
+Make sure you have successful [[Configure PostgreSQL database|configured PostgreSQL database]] before you begin.
+
+== Getting started ==
+
+```shell
+git checkout bp-models-tasks
+```
+
+== Changes ==
+
+# [https://github.com/edu-python-course/tasktracker-django/compare/bp-models-tasks...b5073f8 Full change log]

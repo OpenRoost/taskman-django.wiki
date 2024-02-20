@@ -8,6 +8,7 @@
 
 * [[Set up new Django project]]
 * [[Add project views]]
+* [[Configure PostgreSQL database]]
 * [[Add task model]]
 * [[Fetch data from the database to response]]
 * [[Render HTML templates to response]]
