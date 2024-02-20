@@ -3,7 +3,6 @@ This guide will walk you through very first steps with the Django web framework.
 * create the environment for the project
 * set up development environment
 * create a new Django project
-* prepare the project structure for the future development
 * run the web-site under Django control for the first time
 
 == Getting started ==
