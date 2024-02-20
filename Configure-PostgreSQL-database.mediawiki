@@ -57,7 +57,9 @@ After running pgAdmin, visit http://localhost:5050 in your web browser (adjust t
 | pgadmin
 |}
 
-When connecting to the PostgreSQL server via pgAdmin, use "postgresql-server" as the alias for the db container. This connection is already defined in the "servers.json" file under the "docker" directory, so there is no need to connect manually.
+When connecting to the PostgreSQL server via pgAdmin, use "postgresql-server" as the alias for the db container. This
+connection is already defined in the ''servers.json'' file under the ''docker/pgadmin'' directory, so there is no need
+to connect manually.
 
 Note that it may take some time for the container to set up and run the internal server.
 
