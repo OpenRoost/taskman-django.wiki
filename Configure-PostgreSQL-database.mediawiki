@@ -20,7 +20,7 @@ In case, you have no these installed refer to [[Get project database running]], 
 
 The initialization query for the docker postgres container can be found at ''docker/db/init.sql''. And it looks like:
 
-```postgresql
+```sql
 CREATE ROLE tasktracker WITH ENCRYPTED PASSWORD 'tasktracker' LOGIN CREATEDB;
 COMMENT ON ROLE tasktracker IS 'tasktracker database maintenance role';
 
