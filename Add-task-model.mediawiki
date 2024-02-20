@@ -5,8 +5,6 @@ At the end of this guide you will:
 
 Make sure you have successful [[Configure PostgreSQL database|configured PostgreSQL database]] before you begin.
 
-__TOC__
-
 == Getting started ==
 
 ```shell
