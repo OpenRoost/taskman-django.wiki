@@ -5,10 +5,28 @@ At the end of this guide you will:
 
 Make sure you have successful [[Configure PostgreSQL database|configured PostgreSQL database]] before you begin.
 
+__TOC__
+
 == Getting started ==
 
 ```shell
 git checkout bp-models-tasks
+```
+
+== Task model UML diagram ==
+
+```mermaid
+erDiagram
+    task {
+        UUID uuid "primary key"
+        string summary
+        string description
+        bool completed
+        datetime created_at
+        datetime updated_at
+        bigint reporter "foreign key"
+        bigint assignee "foreign key"
+    }
 ```
 
 == Changes ==
