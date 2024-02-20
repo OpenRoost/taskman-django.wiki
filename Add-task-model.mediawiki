@@ -150,6 +150,65 @@ By default initial migration is created with name '''0001_initial.py'''; this ca
 python manage.py migrate
 ```
 
+=== Register task model to admin site ===
+
+[https://docs.djangoproject.com/en/5.0/ref/contrib/admin/ See also].
+
+```python
+# tasks/admin.py
+"""
+Tasks application admin site
+"""
+
+from typing import Union
+
+from django.contrib import admin
+
+from tasks.models import TaskModel
+
+
+@admin.register(TaskModel)
+class TaskModelAdmin(admin.ModelAdmin):
+    """
+    Task model administration
+    """
+
+    list_display = ("summary", "completed", "get_reporter", "get_assignee")
+    list_display_links = ("summary",)
+    list_filter = ("reporter", "assignee", "completed")
+    list_per_page = 20
+    readonly_fields = ("uuid",)
+
+    @admin.display(description="assigned to")
+    def get_assignee(self, obj: TaskModel) -> Union[str, None]:
+        if obj.assignee is None:
+            return
+
+        return obj.assignee.get_full_name() or obj.assignee.username
+
+    @admin.display(description="reported by")
+    def get_reporter(self, obj: TaskModel) -> str:
+        return obj.reporter.get_full_name() or obj.reporter.username
+```
+
+=== Register superuser to access the Django admin site ===
+
+You will need a superuser to obtain the access to the admin site.
+
+```shell
+python manage.py createsuperuser
+```
+
+Use whatever '''username''' and '''password''', this user will be flushed in the future, once the custom user model
+will be implemented.
+
+== Test the model via admin site ==
+
+Navigate to http://localhost:8000/admin/ and authenticate using the credentials of the superuser created at previous
+step. You should be able to interact with the task model via admin site.
+
+[[assets/tasks-admin-0001.png|Tasks admin site]]
+
 == Changes ==
 
 # [https://github.com/edu-python-course/tasktracker-django/compare/bp-models-tasks...b5073f8 Full change log]
