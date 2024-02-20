@@ -1,0 +1,19 @@
+=== Milestones ===
+
+* [https://github.com/edu-python-course/tasktracker-django/milestone/1 MVP Django project]
+* [https://github.com/edu-python-course/tasktracker-django/milestone/3 REST Django project]
+* [https://github.com/edu-python-course/tasktracker-django/milestone/2 Extras Django project]
+
+=== Guides ===
+
+* [[Set up new Django project]]
+* [[Add project views]]
+* [[Add task model]]
+* [[Fetch data from the database to response]]
+* [[Render HTML templates to response]]
+* [[Create auth forms]]
+* [[Implement user authentication]]
+* [[Create custom user model]]
+* [[Create task model form]]
+* [[Apply permissions to views]]
+* [[Refactoring project views to CBVs]]
