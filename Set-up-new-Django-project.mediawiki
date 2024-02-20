@@ -1,0 +1,204 @@
+This guide will walk you through very first steps with the Django web framework. At the end you will:
+
+* create the environment for the project
+* set up development environment
+* create a new Django project
+* prepare the project structure for the future development
+* run the web-site under Django control for the first time
+
+== Getting started ==
+
+Switch to the boilerplate:
+
+<syntaxhighlight lang="bash">
+git checkout bp-new-project
+</syntaxhighlight>
+
+This will set your working directory to the starting point for the new Django project.
+
+== Guide ==
+
+=== Set up virtual environment ===
+
+A virtual environment is created on top of an existing Python installation, known as the virtual environment's "base"
+Python, and may optionally be isolated from the packages in the base environment, so only those explicitly installed
+in the virtual environment are available ([https://docs.python.org/3/library/venv.html see also]).
+
+==== Creating virtual environment ====
+
+<syntaxhighlight lang="bash">
+python -m venv .venv
+</syntaxhighlight>
+
+The command above will create a '''.venv''' directory within your project root, using the default Python interpreter
+as "base". You can choose any name you like, but consider '''.venv''' being a common name for the target directory.
+
+==== Activate virtual environment ====
+
+You need to activate virtual environment before start using it. At the creation, the activation scripts have been
+deployed to the target venv directory. The location is ''.venv/bin'' for Unix-like systems (Linux-based and MacOS),
+and ''.venv/Scripts'' for Windows.
+
+To activate the virtual environment execute one of the commands below, based on your operating system.
+
+<syntaxhighlight lang="bash">
+source .venv/bin/activate
+</syntaxhighlight>
+
+<syntaxhighlight lang="powershell">
+.venv\Scripts\activate
+</syntaxhighlight>
+
+Usually, the name of virtual environment in braces will appear in the terminal prompt, indicating it has been
+activated.
+
+==== Deactivating virtual environment ====
+
+In the terminal session with activated venv do <code>deactivate</code>.
+
+=== Install project dependencies ===
+
+Before we start creating the Django project, the framework should be installed to the local environment. Django is
+available via [https://pypi.org PyPI], as many others Python frameworks and libraries. In general you can use command
+<code>pip install <package></code> to install any package available in PyPI repositories.
+
+The boilerplate project comes with all required dependencies listed in formats suitable for using with ''pip'' and
+''poetry'' package managers. To install them do the command suitable for the package manager of your choice:
+
+<syntaxhighlight lang="bash">
+pip install -r requirements.txt
+</syntaxhighlight>
+
+<syntaxhighlight lang="bash">
+poetry install
+</syntaxhighlight>
+
+Or, you can install the package yourself by list them to the <code>pip install</code> command.
+
+==== Dependencies ====
+
+The table below lists the packages required for the very first steps with the Task Tracker training project. This list
+will be extended in the future.
+
+{| class="wikitable" style="margin:auto"
+|+ Task Tracker project dependencies
+|-
+! Package         !! Version !! Package homepage
+|-
+| Django          || ^5.0.1  || <https://djangoproject.com/>
+|-
+| psycopg2-binary || ^2.9.9  || <https://www.psycopg.org/>
+|-
+| python-dotenv   || ^1.0.1  || <https://pypi.org/project/python-dotenv/>
+|}
+
+=== Create a new Django project ===
+
+Once '''Django''' framework is installed, <code>django-admin</code> command will become available within the project's
+environment. Use <code>startproject</code> subcommand to generate the new project. The general syntax is:
+
+<syntaxhighlight lang="bash">
+django-admin startproject <project> [path/to/project/root]
+</syntaxhighlight>
+
+Consider the repository to be the project's root at the same time. You can refer current directory from the terminal
+as <code>.</code> (single dot).
+
+Initialize the new project as:
+
+<syntaxhighlight lang="bash">
+django-admin startproject tasktracker .
+</syntaxhighlight>
+
+New files will appear:
+
+<pre>
+/
+|-- tasktracker/
+|  |-- __init__.py
+|  |-- asgi.py
+|  |-- settings.py
+|  |-- urls.py
+|  `-- wsgi.py
+`-- manage.py
+</pre>
+
+The ''manage.py'' module will be used to manage the project. Most of the commands will be executed via this module in
+the future. In short, you may consider this module the '''specialized''' and '''extended''' <code>django-admin</code>
+for the current project.
+
+=== Running the project for the first time ===
+
+To run the project use the <code>runserver</code> subcommand from the terminal. This command will be used to run
+the development server on your localhost.
+
+<syntaxhighlight lang="bash">
+python manage.py runserver
+</syntaxhighlight>
+
+You will be able see output of some like
+<pre>
+Django version 5.0.1, using settings 'tasktracker.settings'
+Starting development server at http://localhost:8000/
+Quit the server with CTRL-BREAK.
+</pre>
+
+Visit the URL from the output in your web-browser to see the default Django starter page.
+
+[[File:assets/django-starter-page.png|frame|Django starter page]]
+
+=== Set up environment variables ===
+
+The last, but not the least step is to apply environment variables to store sensitive data, instead of hardcoding it
+to the ''settings.py'' module. Open the <code>tasktracker/settings.py</code> and look for the line
+
+<syntaxhighlight lang="python">
+# SECURITY WARNING: keep the secret key used in production secret!
+</syntaxhighlight>
+
+This is the reason for the <code>python-dotenv</code> package being installed. This package helps to read and set up
+environment variables. In the project root create a new file named '''.env''' (with dot at the start). This will be
+the file to store the environment variables required by the project. Fill free to use ''.env.example'' file as a
+boilerplate. As for now, the only one variable to be set is <code>DJANGO_SECRET_KEY</code> (refer to the repository
+[https://github.com/edu-python-course/tasktracker-django/blob/master/README.rst#project-configuration README file]
+for more information on environment variables in use). Set up the value for the <code>DJANGO_SECRET_KEY</code> inside
+of '''.env''' file, it may look some like this:
+
+<pre>
+DJANGO_SECRET_KEY=tasktracker-django-project-secret-key
+PGHOST={provide-postgres-host}
+PGPORT={provide-postgres-port}
+PGUSER={provide-access-username}
+PGPASSWORD={provide-access-password}
+PGDATABASE={provide-database-name}
+</pre>
+
+You may use <https://djecrety.ir/> site to generate a strong secret key for the Django project.
+
+Make adjustments at the beginning of the '''tasktracker/settings.py''' module:
+
+<syntaxhighlight lang="python">
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+# Take environment variables from .env file.
+load_dotenv()
+
+# Build paths inside the project like this: BASE_DIR / "subdir".
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Quick-start development settings - unsuitable for production
+# See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
+
+# SECURITY WARNING: keep the secret key used in production secret!
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
+</syntaxhighlight>
+
+Make sure, your server has been restarted successful, and you're still able to see the Django welcoming page.
+
+## Changes
+
+# [https://github.com/edu-python-course/tasktracker-django/compare/bp-new...ac00fdb1f74dbf7ee0b5b0832724dbd719e54dd2
+   Full changelog]
