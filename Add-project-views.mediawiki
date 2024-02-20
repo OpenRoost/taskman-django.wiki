@@ -314,4 +314,4 @@ urlpatterns = [
 == Changes ==
 
 # [https://github.com/edu-python-course/tasktracker-django/compare/bp-views...a1bd6fe Full change log]
-# [https://github.com/edu-python-course/tasktracker-django/compare/bp-views...af9b76a Views and tests]
+# [https://github.com/edu-python-course/tasktracker-django/compare/bp-views..86cf038 Views and tests]
