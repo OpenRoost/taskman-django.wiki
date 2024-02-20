@@ -126,6 +126,32 @@ class TaskModel(models.Model):
         return self.summary
 ```
 
+=== Create initial migration ===
+
+```shell
+python manage.py makemigrations
+```
+
+A new python module will be created in ''tasks/migrations''. In case no new migrations appear, lurk for
+[[Troubleshooting#no-migrations]].
+
+==== Understanding migrations ====
+
+Migrations are Django's way of propagating changes you make to your models (adding a field, deleting a model, etc.)
+into your database schema. They're designed to be mostly automatic, but you'll need to know when to make migrations,
+when to run them, and the common problems you might run into.
+
+By default initial migration is created with name '''0001_initial.py'''; this can be modified by using
+<code>--name</code> option within <code>makemigrations</code> command.
+
+[https://docs.djangoproject.com/en/5.0/topics/migrations/ See also].
+
+=== Apply migrations ===
+
+```shell
+python manage.py migrate
+```
+
 == Changes ==
 
 # [https://github.com/edu-python-course/tasktracker-django/compare/bp-models-tasks...b5073f8 Full change log]
