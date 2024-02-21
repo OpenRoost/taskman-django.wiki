@@ -195,13 +195,12 @@ index 498aca2..f6df371 100644
 @@ -14,7 +17,11 @@ def task_list_view(request: HttpRequest) -> HttpResponse:
  
      """
- 
--    return render(request, "tasks/task_list.html")
+
 +    ctx = {
 +        "object_list": _fake_db.tasks,
 +    }
 +
-+    return render(request, "tasks/task_list.html", ctx)
+     return render(request, "task_list.html")
  
  
  def task_detail_view(request: HttpRequest, pk: int) -> HttpResponse:
@@ -209,7 +208,6 @@ index 498aca2..f6df371 100644
  
      """
  
--    return render(request, "tasks/task_detail.html")
 +    task = _fake_db.get_task(pk)
 +    if task is None:
 +        raise Http404
@@ -218,7 +216,7 @@ index 498aca2..f6df371 100644
 +        "object": task,
 +    }
 +
-+    return render(request, "tasks/task_detail.html", ctx)
+     return render(request, "task_detail.html")
  
  
  def task_create_view(request: HttpRequest) -> HttpResponse:
@@ -230,7 +228,7 @@ index 498aca2..f6df371 100644
 +    if task is None:
 +        raise Http404
 +
-     return render(request, "tasks/task_form.html")
+     return render(request, "task_form.html")
  
  
 @@ -50,4 +69,8 @@ def task_delete_view(request: HttpRequest, pk: int) -> HttpResponse:
@@ -242,6 +240,20 @@ index 498aca2..f6df371 100644
 +        raise Http404
 +
      return redirect("tasks:list")
+
+
+@@ -14,7 +14,14 @@ def user_profile_view(request: HttpRequest) -> HttpResponse:
+
+     """
+
++    ctx = {
++        "first_name": "Dora",
++        "last_name": "Headstrong",
++        "email": "DoraHeadstrong@dayrep.com",
++        "get_full_name": lambda: "Dora Headstrong",
++    }
++
+     return render(request, "users/profile.html")
 ```
 
 === Inherited and inclusion templates ===
