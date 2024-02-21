@@ -268,10 +268,14 @@ repeating groups.
 |-- tasks/
 |   |-- ...
 |   `-- templates/
-|       `-- tasks/
-|           |-- task_detail.html
-|           |-- task_form.html
-|           `-- task_list.html
+|       |-- tasks/
+|       |   |-- _task_tr.html
+|       |   |-- task_detail.html
+|       |   |-- task_form.html
+|       |   `-- task_list.html
+|       `-- widgets
+|           |-- modal_task_delete.html
+|           `-- pagination.html
 |-- templates/
 |   |-- _navbar.html
 |   `-- base.html
