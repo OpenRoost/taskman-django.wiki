@@ -185,8 +185,8 @@ repeating groups.
 |   |-- ...
 |   `-- templates/
 |       |-- auth/
-|           |-- signin.html
-|           `-- signup.html
+|       |   |-- signin.html
+|       |   `-- signup.html
 |       `-- users/
 |           `-- profile.html
 `-- ...
@@ -196,7 +196,7 @@ repeating groups.
 
 Create a new file ''templates/base.html'' with content:
 
-```html
+```django
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
 <head>
@@ -232,7 +232,7 @@ Create a new file ''templates/base.html'' with content:
 
 Create a new file ''templates/_navbar.html''.
 
-```html
+```django
 <div class="container" role="navigation">
   <nav class="navbar navbar-expand-lg mb-3">
     <div class="container-fluid">
@@ -265,7 +265,7 @@ Create a new file ''templates/_navbar.html''.
 Create a new directory to store '''tasks''' app templates - ''tasks/templates/tasks''. Move tasks related templates to
 this directory.
 
-```html
+```django
 {% extends "base.html" %}
 {% load tasks %}
 {% block title %}Task Details | {{ block.super|default_if_none:"Task Tracker" }}{% endblock %}
@@ -322,7 +322,7 @@ this directory.
 {% endblock %}
 ```
 
-```html
+```django
 {% extends "base.html" %}
 {% block title %}Task Form | {{ block.super|default_if_none:"Task Tracker" }}{% endblock %}
 {% block main %}
@@ -363,7 +363,7 @@ this directory.
 {% endblock %}
 ```
 
-```html
+```django
 {% extends "base.html" %}
 {% load tasks %}
 {% block title %}Tasks List | {{ block.super|default_if_none:"Task Tracker" }}{% endblock %}
@@ -397,7 +397,7 @@ this directory.
 {% endblock %}
 ```
 
-```html
+```django
 {% load tasks %}
 <tr class="task" id="{{ object.pk }}" data-task-completed="{{ object|is_completed }}">
   <td class="align-middle task-assignee" aria-labelledby="taskAssignee">
@@ -435,7 +435,7 @@ this directory.
 </tr>
 ```
 
-```html
+```django
 <div class="modal fade" id="modalTaskDelete" tabindex="-1"
      aria-labelledby="modalTaskDeleteLabel" aria-hidden="true">
   <div class="modal-dialog">
@@ -462,7 +462,7 @@ this directory.
 </div>
 ```
 
-```html
+```django
 <nav aria-label="TaskPagination">
   <ul class="pagination">
     <li class="page-item disabled"><a href="" class="page-link"><i class="bi bi-chevron-left"></i></a></li>
@@ -482,7 +482,7 @@ Create new directories to store '''users''' app templates: ''users/templates/aut
 Move auth related templates to ''auth'' templates directory, and move user profile template to ''users'' template
 directory.
 
-```html
+```django
 {% extends "base.html" %}
 {% block title %}Sign In | {{ block.super|default_if_none:"Task Tracker" }}{% endblock %}
 {% block main %}
@@ -505,7 +505,7 @@ directory.
 {% endblock %}
 ```
 
-```html
+```django
 {% extends "base.html" %}
 {% block title %}Sign Up | {{ block.super|default_if_none:"Task Tracker" }}{% endblock %}
 {% block main %}
@@ -537,7 +537,7 @@ directory.
 {% endblock %}
 ```
 
-```html
+```django
 {% extends "base.html" %}
 {% block title %}User Profile | {{ block.super|default_if_none:"Task Tracker" }}{% endblock %}
 {% block main %}
