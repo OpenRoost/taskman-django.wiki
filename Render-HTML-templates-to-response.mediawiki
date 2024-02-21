@@ -1,4 +1,169 @@
+At the end of this guide, you will:
+
+* Configure project views to render HTML pages within responses.
+* Configure project to serve static files in the development environment.
+
+== Getting started ==
+
+```shell
+git checkout bp-templates
+```
+
+== Guide ==
+
+=== Templates pack ===
+
+#  Download the [https://github.com/edu-python-course/tasktracker-bootstrap/releases/latest latest template pack].
+
+In deed, you require the '''dist''' archive only; however '''handlebars''' can be useful as well, since it contains
+the source templates used to build the distribution.
+
+Unzip the archive.
+
+Create the ''templates'' directory in the project root, and move all '''*.html''' files from the archive in it.
+Create the ''assets'' directory, and move the rest of the templates distribution in it. The files structure should
+look like:
+
+<pre>
+/
+|-- ...
+|-- assets/
+|   |-- css/
+|   |-- fonts/
+|   |-- icons/
+|   |-- img/
+|   `-- js/
+|-- templates/
+|   |-- profile.html
+|   |-- signin.html
+|   |-- signup.html
+|   |-- task_detail.html
+|   |-- task_form.html
+|   `-- task_list.html
+`-- ...
+</pre>
+
+=== Render templates to response ===
+
+==== Update views to render templates ====
+
+There is no template to render with <code>task_delete_view</code> function, so it will just redirect back to ''list''
+view (''homepage'').
+
+```python
+# tasks/views.py
+from django.http.request import HttpRequest
+from django.http.response import HttpResponse
+from django.shortcuts import redirect, render
+
+
+def task_list_view(request: HttpRequest) -> HttpResponse:
+    """
+    Handle requests to tasks list
+    """
+
+    return render(request, "task_list.html")
+
+
+def task_detail_view(request: HttpRequest, pk: int) -> HttpResponse:
+    """
+    Handle requests to task details
+    """
+
+    return render(request, "task_detail.html")
+
+
+def task_create_view(request: HttpRequest) -> HttpResponse:
+    """
+    Handle requests to create a new task instance
+    """
+
+    return render(request, "task_form.html")
+
+
+def task_update_view(request: HttpRequest, pk: int) -> HttpResponse:
+    """
+    Handle requests to update an existing task instance
+    """
+
+    return render(request, "task_form.html")
+
+
+def task_delete_view(request: HttpRequest, pk: int) -> HttpResponse:
+    """
+    Handle requests to delete an existing task instance
+    """
+
+    return redirect("tasks:list")
+```
+
+There is no template to render with <code>sign_out_view</code> function, so it will just redirect back to ''list''
+view (''homepage'').
+
+```python
+# users/views.py
+from django.http.request import HttpRequest
+from django.http.response import HttpResponse
+from django.shortcuts import redirect, render
+
+
+def user_profile_view(request: HttpRequest) -> HttpResponse:
+    """
+    Handle requests to user's profile
+    """
+
+    return render(request, "profile.html")
+
+
+def sign_up_view(request: HttpRequest) -> HttpResponse:
+    """
+    Register a new user in the system
+    """
+
+    return render(request, "signup.html")
+
+
+def sign_in_view(request: HttpRequest) -> HttpResponse:
+    """
+    Authenticate a user
+    """
+
+    return render(request, "signin.html")
+
+
+def sign_out_view(request: HttpRequest) -> HttpResponse:
+    """
+    Sing out the authenticated user
+    """
+
+    return redirect("tasks:list")
+```
+
+==== Adjust project settings ====
+
+To serve templates from non-apps directory(ies) you have to add path to the ''templates'' directory to
+<code>TEMPLATES[0]["DIRS"]</code> in the ''tasktracker/settings.py'' module.
+
+```python
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.debug",
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+            ],
+        },
+    },
+]
+```
+
 == Changes ==
 
 # [https://github.com/edu-python-course/tasktracker-django/compare/bp-templates...templates Full change log]
-# [https://github.com/edu-python-course/tasktracker-django/commit/de4592f3847d3fec7e129709dd9448e15da473bb fake database]
+# [https://github.com/edu-python-course/tasktracker-django/commit/de4592f3847d3fec7e129709dd9448e15da473bb Fake DB]
+# [https://github.com/edu-python-course/tasktracker-django/commit/76ac7c6b833a77a9e71411ab92d786e13b3d4d49 Templates]
