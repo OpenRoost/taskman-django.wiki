@@ -1,0 +1,9 @@
+== Getting started ==
+
+```shell
+git checkout bp-orm
+```
+
+== Changes ==
+
+# [https://github.com/edu-python-course/tasktracker-django/compare/bp-orm...orm Full change log]
