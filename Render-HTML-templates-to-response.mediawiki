@@ -1,0 +1,4 @@
+== Changes ==
+
+# [https://github.com/edu-python-course/tasktracker-django/compare/bp-templates...templates Full change log]
+# [https://github.com/edu-python-course/tasktracker-django/commit/de4592f3847d3fec7e129709dd9448e15da473bb fake database]
