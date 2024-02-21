@@ -164,7 +164,8 @@ TEMPLATES = [
 
 === Apply context in render function ===
 
-Put fake db module to the tasks application, adjust in case of need.
+Put fake db module to the tasks application, adjust in case of need
+<ref>[https://github.com/edu-python-course/tasktracker-django/commit/de4592f3847d3fec7e129709dd9448e15da473bb Fake DB]</ref>.
 
 ```shell
 git checkout fake-db tasks/_fake_db.py
@@ -671,3 +672,7 @@ directory.
 # [https://github.com/edu-python-course/tasktracker-django/compare/bp-templates...templates Full change log]
 # [https://github.com/edu-python-course/tasktracker-django/commit/de4592f3847d3fec7e129709dd9448e15da473bb Fake DB]
 # [https://github.com/edu-python-course/tasktracker-django/commit/76ac7c6b833a77a9e71411ab92d786e13b3d4d49 Templates]
+
+== References ==
+
+<references/>
