@@ -1,7 +1,7 @@
 At the end of this guide, you will:
 
 * Configure project views to render HTML pages within responses.
-* Configure project to serve static files in the development environment.
+* <del>Configure project to serve static files in the development environment.</del>
 
 == Getting started ==
 
