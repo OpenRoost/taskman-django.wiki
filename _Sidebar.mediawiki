@@ -1,4 +1,4 @@
-=== Milestones ===
+=== Project Milestones ===
 
 * [https://github.com/edu-python-course/tasktracker-django/milestone/1 MVP Django project]
 * [https://github.com/edu-python-course/tasktracker-django/milestone/3 REST Django project]
